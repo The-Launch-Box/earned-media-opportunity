@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-demo",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source /tmp/claude-1000/-home-kaylee-Documents-marketing-team-earned-media-opportunity/c910d1dd-6c86-4312-ab3c-2e5e31828420/scratchpad/demo/env.sh && exec .venv/bin/python -m pipeline serve"
+      ],
+      "port": 8790
+    }
+  ]
+}

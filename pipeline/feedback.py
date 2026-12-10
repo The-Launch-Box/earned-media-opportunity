@@ -258,6 +258,7 @@ def _prompt_page(record: FeedbackRecord, action: str, error: str = "") -> str:
             f'<form method="post" action="/feedback/{token}/go">'
             '<button class="go" type="submit">Email the pitch</button>'
             "</form>"
+            f"{_console_button()}"
             f'<p><a class="quiet" href="/feedback/{token}/nogo">No-Go instead</a></p>'
         )
         return _page("Draft a pitch?", body)
@@ -271,6 +272,7 @@ def _prompt_page(record: FeedbackRecord, action: str, error: str = "") -> str:
             f'<form method="post" action="/feedback/{token}/linkedin">'
             '<button class="linkedin" type="submit">Email the draft</button>'
             "</form>"
+            f"{_console_button()}"
             f'<p><a class="quiet" href="/feedback/{token}/nogo">No-Go instead</a></p>'
         )
         return _page("Draft a LinkedIn post?", body)
@@ -282,6 +284,7 @@ def _prompt_page(record: FeedbackRecord, action: str, error: str = "") -> str:
             f'<form method="post" action="/feedback/{token}/yes">'
             '<button class="yes" type="submit">Yes</button>'
             "</form>"
+            f"{_console_button()}"
             f'<p><a class="quiet" href="/feedback/{token}/nogo">No-Go — tell us why</a></p>'
         )
         return _page("Worthwhile opportunity?", body)
@@ -337,17 +340,19 @@ def _saved_page(record: FeedbackRecord, store: LocalStore) -> str:
             "<h1>The draft did not go out</h1>"
             f"<p>{escape(job.error or 'Something went wrong.')}</p>"
             f"{card}"
+            f"{_console_button()}"
             f'<p><a class="quiet" href="/feedback/{token}/{escape(job.kind)}">Try again</a></p>'
         )
         return _page("Draft did not go out", body)
     if draft_note:
-        body = f"<h1>Saved</h1><p>{draft_note}</p>{card}"
+        body = f"<h1>Saved</h1><p>{draft_note}</p>{card}{_console_button()}"
         return _page("Saved", body)
     if record.verdict == "yes":
         body = (
             "<h1>Saved</h1>"
             "<p>Marked as worthwhile. It will not be used as a reason to filter later searches.</p>"
             f"{card}"
+            f"{_console_button()}"
             f'<p><a class="quiet" href="/feedback/{token}/nogo">Change this to no-go</a></p>'
         )
         return _page("Saved", body)
@@ -356,6 +361,7 @@ def _saved_page(record: FeedbackRecord, store: LocalStore) -> str:
             "<h1>Saved</h1>"
             f"<p>{_plain_followup(store, record, 'The pitch')}</p>"
             f"{card}"
+            f"{_console_button()}"
         )
         return _page("Saved", body)
     body = (
@@ -364,6 +370,7 @@ def _saved_page(record: FeedbackRecord, store: LocalStore) -> str:
         f'<p><a class="btn go" href="/feedback/{token}/go">Go</a> '
         f'<a class="btn no" href="/feedback/{token}/nogo">No-Go</a> '
         f'<a class="btn linkedin" href="/feedback/{token}/linkedin">Make it LinkedIn</a></p>'
+        f"{_console_button()}"
     )
     return _page("What should we do with this?", body)
 

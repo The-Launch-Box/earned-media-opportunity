@@ -324,13 +324,13 @@ def _html_body(
     ]
 
     if time_sensitive:
-        chunks.append("<p>Time-Sensitive</p>")
+        chunks.append(_section_heading("Time-Sensitive"))
         for person, opps in time_sensitive:
             chunks.append(f"<p><strong>{escape(person.name)}</strong></p>")
             chunks.append(_items_html(opps, feedback_base))
 
     if other:
-        chunks.append("<p>Other</p>")
+        chunks.append(_section_heading("Other"))
         for person, opps in other:
             chunks.append(f"<p><strong>{escape(person.name)}</strong></p>")
             chunks.append(_items_html(opps, feedback_base))
@@ -367,6 +367,15 @@ def _html_body(
 
     chunks.append("</body></html>")
     return "\n".join(chunks)
+
+
+def _section_heading(label: str) -> str:
+    """Section labels such as Time-Sensitive and Other, as a bold H2."""
+    return (
+        '<h2 style="font-family:Georgia,serif;font-size:1.35em;'
+        'font-weight:bold;line-height:1.3;margin:1.4em 0 0.4em;color:#1a1a1a;">'
+        f"<strong>{escape(label)}</strong></h2>"
+    )
 
 
 def _items_html(opportunities: list[Opportunity], feedback_base: str) -> str:
