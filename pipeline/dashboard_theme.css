@@ -5,7 +5,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lustria&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap");
 
 :root {
-  --color-tlb-orange: #FF6600;
+  --color-tlb-orange: #FF6400;
   --color-tlb-dark-orange: #FF3300;
   --color-tlb-black: #000000;
   --color-tlb-charcoal: #1A1A1A;
@@ -71,7 +71,7 @@
   --radius-lg: calc(var(--radius) + 2px);
   --duration-base: 180ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --shadow-focus-ring: 0 0 0 3px rgba(255, 102, 0, 0.30);
+  --shadow-focus-ring: 0 0 0 3px rgba(255, 100, 0, 0.30);
 }
 
 [data-portco="echelon"] {
@@ -79,7 +79,7 @@
   --color-echelon-blue-dark: #00004d;
   --color-echelon-blue-light: #2a3da8;
   --color-echelon-yellow: #E0FF00;
-  --color-echelon-red: #FF0033;
+  --color-echelon-red: #F21D1D;
   --color-echelon-off-white: #F2F2F2;
 
   --color-background: var(--color-echelon-blue);
